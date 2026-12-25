@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WireproxyVPN Settings</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { padding: 28px 20px 40px; }
+  main { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #statusBox { display: flex; align-items: center; gap: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; word-break: break-all; }
+  textarea { width: 100%; min-height: 220px; resize: vertical; margin-top: 10px; }
+  pre {
+    margin: 10px 0 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; overflow: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  #log { height: 340px; }
+  .field { display: flex; align-items: center; gap: 10px; }
+  .field input { width: 110px; }
+  details summary { cursor: pointer; color: var(--muted); margin-top: 12px; }
+  .msg { font-size: 12px; }
+  .msg.ok { color: var(--ok); }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>WireproxyVPN</h1>
+      <div class="muted small">Use your own WireGuard VPN in the browser only.</div>
+    </div>
+    <div id="statusBox"><span id="dot" class="dot"></span><span id="statusText">Checking…</span></div>
+  </header>
+
+  <section class="panel">
+    <h2>WireGuard config</h2>
+    <div id="noConf" class="muted" hidden>No WireGuard config uploaded yet. Upload the <b>.conf</b> file from your VPN provider or your own server.</div>
+    <dl id="summary" hidden></dl>
+    <div class="actions">
+      <button id="upload" class="primary">Upload .conf file</button>
+      <button id="edit">Edit manually</button>
+      <input type="file" id="file" accept=".conf,.txt,text/plain" hidden>
+      <span id="confMsg" class="msg"></span>
+    </div>
+    <div id="editor" hidden>
+      <textarea id="confText" spellcheck="false" placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = ...&#10;&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = ...&#10;AllowedIPs = 0.0.0.0/0"></textarea>
+      <div class="actions">
+        <button id="saveConf" class="primary">Save</button>
+        <button id="cancelEdit">Cancel</button>
+      </div>
+    </div>
+    <details>
+      <summary>Show the full file passed to wireproxy with keys hidden</summary>
+      <pre id="generated" class="small">-</pre>
+    </details>
+    <p class="muted small">The file is stored only on this computer, in the folder %LOCALAPPDATA%\WireproxyVPN. It is never copied into the extension package.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Proxy</h2>
+      <div class="field">
+        <span>127.0.0.1 :</span>
+        <input type="number" id="port" min="1024" max="65535">
+        <button id="savePort">Save</button>
+      </div>
+      <div id="portMsg" class="msg" style="margin-top:8px"></div>
+      <p class="muted small">wireproxy opens a SOCKS5 proxy on this local port. Change it if another program already uses the port.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Behavior</h2>
+      <label class="switch"><span>Route normal windows through the VPN</span><input type="checkbox" id="normal"><span class="track"></span></label>
+      <label class="switch"><span>Route private windows through the VPN</span><input type="checkbox" id="inprivate"><span class="track"></span></label>
+      <label class="switch"><span>Block traffic if VPN drops</span><input type="checkbox" id="killSwitch"><span class="track"></span></label>
+      <label class="switch"><span>Restart automatically if stuck</span><input type="checkbox" id="autoRestart"><span class="track"></span></label>
+      <div id="incogNote" class="note" hidden>The extension has no access to private windows. Open <code>edge://extensions</code> or <code>chrome://extensions</code> → this extension's <b>Details</b> → <b>Allow in InPrivate</b> / <b>Allow in Incognito</b>.</div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Log</h2>
+    <div class="actions" style="margin-top:0">
+      <button id="refreshLog">Refresh</button>
+      <label class="switch" style="padding:0"><span>Auto refresh</span><input type="checkbox" id="autoLog" checked><span class="track"></span></label>
+      <button id="clearLog" class="danger">Clear log</button>
+      <span id="logMsg" class="msg"></span>
+    </div>
+    <pre id="log" class="small">-</pre>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

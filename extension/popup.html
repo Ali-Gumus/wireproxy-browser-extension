@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { width: 290px; padding: 14px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  #label { font-weight: 600; font-size: 14px; }
+  #ip { min-height: 18px; margin: 0 0 12px 20px; }
+  .row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .row button { flex: 1; }
+  .panel { padding: 4px 12px; margin-bottom: 10px; }
+  footer { display: flex; justify-content: space-between; align-items: center; }
+  a { color: var(--accent); cursor: pointer; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  #err, #note { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <header><span id="dot" class="dot"></span><span id="label">Checking…</span></header>
+  <div id="ip" class="muted small"></div>
+
+  <div class="row">
+    <button id="toggle" class="primary" disabled>…</button>
+    <button id="restart" disabled title="Restarts wireproxy when the connection is stuck">Restart</button>
+  </div>
+
+  <div class="panel">
+    <label class="switch"><span>Normal windows</span><input type="checkbox" id="normal"><span class="track"></span></label>
+    <label class="switch"><span>Private windows</span><input type="checkbox" id="inprivate"><span class="track"></span></label>
+    <label class="switch"><span>Block traffic if VPN drops</span><input type="checkbox" id="killSwitch"><span class="track"></span></label>
+  </div>
+
+  <div id="note" class="note" hidden></div>
+  <div id="err" class="error small" hidden></div>
+
+  <footer>
+    <a id="openOptions">Settings &amp; log</a>
+    <span class="muted small" id="port"></span>
+  </footer>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

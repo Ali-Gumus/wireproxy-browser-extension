@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "WireproxyVPN",
+  "version": "1.0.0",
+  "description": "Use your own WireGuard VPN only in the browser, in normal windows, private windows or both.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA52kaJkGv1ilWYIevSEZLUnQV23EyAyED+SOJzYs90q+PLE5hvgPNDmwVnaP0kS9P7HwBF7IUhiI2VTlPKGzuJljRDD1DYHOswj6/ZyvRzJP43SCMjzKazJc3TgGovGmv8lb84VjKcJsgeVii32SQ/RFhEnCFsO/UgkerZ2GY8EOS0LQaIH/3ev7i5he6CuthpE2KTnKClInZUIeXHo7cx456cT6u9HQEWSIzweZVtyxWqY91OCAbbX9gfK2xkqC6juUuNTxKtt7AWPnl8gy2NSVJhbVTx8SQ3xxwG00oBnHQHUdie2rUA9duKCiC9gjBDIM3GjmWqK3NtI2ZtyhfgQIDAQAB",
+  "permissions": ["proxy", "privacy", "storage", "nativeMessaging", "alarms"],
+  "incognito": "spanning",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "WireproxyVPN", "default_popup": "popup.html" },
+  "options_page": "options.html"
+}
